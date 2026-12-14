@@ -1181,7 +1181,7 @@ function homeHTML(m){
  const tile=t=>`<a class="tile" href="${h(t[0])}"><span class="ic">${ic(t[1])}</span><div><b>${t[2]}</b><span>${t[3]}</span></div></a>`;
  const li=t=>`<a class="li" href="${h(t[0])}">${ic(t[1],'ic')}<b>${t[2]}</b>${ic('chev','ch')}</a>`;
  const H=m.hero;
- return `${(window.PHOTO&&PHOTO(m.id,'home','top'))||''}<div class="hello"><h2><b>${m.model}</b><br>${m.name}</h2><p>${m.sub||''}</p></div>
+ return `${(window.PHOTO&&PHOTO(m.id,'home','top'))||''}<div class="hello"><h2>${m.id==='dishwasher'?m.name:'<b>'+m.model+'</b><br>'+m.name}</h2><p>${m.sub||''}</p></div>
  ${H?`<div class="hero ${H.tone||''}"><span class="k">${H.tag}</span><h3>${H.title}</h3><p>${H.sub}</p>
   <div class="row">${H.to?`<a class="btn p" href="${h(H.to)}" data-reset="${H.to}">${H.btn||'시작하기'}</a>`:''}${H.video?`<a class="btn" href="${h(H.video)}">${ic('play')}영상</a>`:''}</div></div>`:''}
  ${m.tiles&&m.tiles.length?`<div class="sec">기능</div><div class="tiles">${m.tiles.map(tile).join('')}</div>`:''}
@@ -1276,7 +1276,7 @@ function villaHTML(vid){
  const v=villaById[vid],groups=VGROUP[vid]||{};let no=0,cur=null,open=false,body='';
  for(const id of VDEV[vid]){const m=byId[id];if(!m)continue;const g=groups[id]||'';
   if(g!==cur){if(open)body+='</section>';body+=`<section class="dir">${g?`<h3>${g}</h3>`:''}`;open=true;cur=g;}
-  no++;body+=`<a class="ent" href="#/villa/${vid}/device/${PUB[id]||id}"><span class="no">${String(no).padStart(2,'0')}</span><div><b>${m.name}</b><span>${m.tagline||''}</span><em>${[m.brand,m.model].filter(Boolean).join(' · ')}</em></div>${ic('chev','ch')}</a>`;}
+  no++;body+=`<a class="ent" href="#/villa/${vid}/device/${PUB[id]||id}"><span class="no">${String(no).padStart(2,'0')}</span><div><b>${m.name}</b><span>${m.tagline||''}</span><em>${(m.id==='dishwasher'?[m.brand]:[m.brand,m.model]).filter(Boolean).join(' · ')}</em></div>${ic('chev','ch')}</a>`;}
  if(open)body+='</section>';
  return `<div class="guide"><p class="kick">GUEST GUIDE</p><h2>${v.name}</h2><p>머무시는 동안 편하게 쓰실 수 있도록<br>사용법을 한곳에 모았습니다.</p><div class="orn"><i></i></div></div>
  <div id="lst">${body}</div>
