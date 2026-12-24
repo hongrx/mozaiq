@@ -306,9 +306,6 @@ video{width:min(100%, calc(72vh * 9 / 16));margin-left:auto;margin-right:auto}
 @keyframes airPulse{0%,100%{opacity:1}70%{opacity:.16}}
 @media(prefers-reduced-motion:reduce){.air .air-screen *{animation:none!important}}
 .clipnote{margin:0 0 15px;text-align:center;color:var(--mute);font-size:14px;line-height:1.5}
-.clipcredit{font-size:13px;line-height:1.65;margin-top:10px;color:var(--mute)}
-.clipcredit summary{cursor:pointer;padding:10px 0}
-.clipcredit a{color:var(--teal);text-decoration:underline}
 .air .moredocs{margin:16px 0}
 .air .moredocs summary{padding:13px 0}
 .air [data-scene] .air-view{aspect-ratio:3/2}
@@ -638,8 +635,7 @@ return {
   video:{title:'점프스타터 사용법',tab:'start',html:()=>`<video aria-label="점프스타터 사용법 10단계" controls playsinline preload="metadata" poster="${IMG[ID+'/video_poster']}" src="js12a-connect.mp4?v=ea89e5cb8acd">
    <track kind="captions" srclang="ko" label="한국어" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCgoxCjAwOjAwOjAwLjYyMCAtLT4gMDA6MDA6MDIuODcwCuygkO2UhOyKpO2DgO2EsOuhnCDsi5zrj5nsnYQg6rG47Ja0IOuzvOqyjOyalC4KCjIKMDA6MDA6MDQuMjQwIC0tPiAwMDowMDowOS42OTAK66i87KCAIOywqOufieydmCDsl7Dro4zsmYAg67Cw6riw65+JLArsi5zrj5nsmqkg67Cw7YSw66as7J2YIDEy67O87Yq4IO2RnOyLnOulvCDtmZXsnbjtlZjshLjsmpQuCgozCjAwOjAwOjEwLjUwMCAtLT4gMDA6MDA6MTMuODAwCuuzuOyytOydmCDrsLDthLDrpqwg7ZGc7Iuc6rCAIOuEpCDsubgg66qo65GQIOywqCDsnojslrTslbwg7ZW07JqULgoKNAowMDowMDoxNS4zNzAgLS0+IDAwOjAwOjIwLjMwMArtj4nsp4Dsl5DshJwg67iM66CI7J207YGs66W8IOuwn+qzoCDquLDslrTrpbwgUOyXkCDrhpPsnYAg65KkLArso7zssKgg67iM66CI7J207YGs66W8IOyxhOyasOyEuOyalC4KCjUKMDA6MDA6MjEuMzgwIC0tPiAwMDowMDoyNS4yNDAK7Iuc64+Z6rO8IOyghOq4sCDsnqXsuZjrpbwg64GE6rOgLCDrsJjsp4DsmYAg7Iuc6rOE64qUIOu5vCDso7zshLjsmpQuCgo2CjAwOjAwOjI2LjIzMCAtLT4gMDA6MDA6MzEuNjQwCuuztOuLm+ydhCDsl7TslrQg6rOg7KCV7ZWY7IS47JqULgrsi63snpDripQg7ZSM65+s7IqkLCDqsIDroZzshKAg7ZWY64KY64qUIOuniOydtOuEiOyKpOyeheuLiOuLpC4KCjcKMDA6MDA6MzIuMzgwIC0tPiAwMDowMDozNi44MjAK7YyM656AIO2UjOufrOq3uOulvCDrs7jssrQg7Jm87Kq9IOychCDqtazrqY3sl5Ag66ee7LawCuuBneq5jOyngCDqvYLsnLzshLjsmpQuCgo4CjAwOjAwOjM3Ljc4MCAtLT4gMDA6MDA6NDEuMTcwCuynkeqyjOulvCDrrLzrpqzquLAg7KCE7JeULCDrkZAg67aI7J20IOuqqOuRkCDqurzsoLgg7J6I7Ja07JW8IO2VtOyalC4KCjkKMDA6MDA6NDIuNDQwIC0tPiAwMDowMDo0Ni40MjAK66i87KCAIOu5qOqwhCDsp5HqsozroZwg7ZSM65+s7IqkIOuLqOyekOydmCDquIjsho0g67aA67aE7J2EIOusvOumrOyEuOyalC4KCjEwCjAwOjAwOjQ4LjAyMCAtLT4gMDA6MDA6NTQuMjkwCuqygOydgCDsp5HqsozripQg7LCo65+JIOyEpOuqheyEnOulvCDrs7Tqs6AsCuyngOygleuQnCDrp4jsnbTrhIjsiqQg64uo7J6Q64KYIOygkeyngOygkCDtlZwg6rOz7JeQ66eMIOusvOumrOyEuOyalC4KCjExCjAwOjAwOjU1LjUxMCAtLT4gMDA6MDA6NTguMTUwCuyEoOydgCDtjKzqs7wg67Ko7Yq47JeQ7IScIOupgOumrCDrkZDshLjsmpQuCgoxMgowMDowMDo1OS40ODAgLS0+IDAwOjAxOjAxLjkyMArrhbnsg4kg67aI7J20IOqzhOyGjSDsvJzsp4DrqbQg7KCV7IOB7J6F64uI64ukLgoKMTMKMDA6MDE6MDMuMjYwIC0tPiAwMDowMTowNi45MjAK67mo6rCEIOu2iOydtCDsvJzsp4DrqbQg7Iuc64+Z64+ELCDrtoDsiqTtirjrj4Qg6riI7KeA7J6F64uI64ukLgoKMTQKMDA6MDE6MDcuNzUwIC0tPiAwMDowMToxMS43ODAK64W57IOJ7J20IOq5nOuwleydtOupsCDqsr3qs6DsnYzsnbQg64KY6rGw64KYLCDrtojrj4Qg7IaM66as64+EIOyXhuuCmOyalD8KCjE1CjAwOjAxOjEyLjgwMCAtLT4gMDA6MDE6MTYuODUwCuyXsOqysOydtCDsoJXtmZXtlZjqs6Ag7IaQ7IOB7J20IOyXhuydhCDrlYzrp4wK67aA7Iqk7Yq4IOuyhO2KvOydhCDriITrpbTshLjsmpQuCgoxNgowMDowMToxOC4xMDAgLS0+IDAwOjAxOjIyLjc2MArrhbnsg4kg67aI7J20IOqzhOyGjSDsvJzsp4DrqbQgMzDstIgg7JWI7JeQCuu4jOugiOydtO2BrOulvCDrsJ/qs6Ag7Iuc64+Z7J2EIOqxsOyEuOyalC4KCjE3CjAwOjAxOjI0LjkwMCAtLT4gMDA6MDE6MjguNjUwCuyLpO2MqO2VmOuptCAy67aEIOydtOyDgSDsiazqs6AsIO2VnCDrsojrp4wg642UIOyLnOuPhO2VmOyEuOyalC4KCjE4CjAwOjAxOjI5LjcyMCAtLT4gMDA6MDE6MzcuMDg2CuyLnOuPmeydgCDsvJwg65GUIOyxhOuhnCAzMOy0iCDslYjsl5AK6rKA7J2AIOynkeqyjCwK67mo6rCEIOynkeqyjCwg7YyM656AIO2UjOufrOq3uCDsiJzshJzroZwg67aE66as7ZWY7IS47JqULgoKMTkKMDA6MDE6MzguNDkwIC0tPiAwMDowMTo0Mi40MDAK67O064ub7J2EIOyeoOq3uOqzoCwg67Cw7YSw66asIOqyveqzoOuTseydtCDqurzsoYzripTsp4Ag7ZmV7J247ZWY7IS47JqULgo="></video>
    <p class="clipnote">1분 44초 · 한국어 내레이션과 자막</p>
-   <a class="btn t" href="${h('start')}" data-reset="start" style="width:100%">단계별로 따라 하기</a>
-   <details class="clipcredit"><summary>영상 자료 출처</summary>기기와 연결 순서는 KROWD JS-12A 설명서와 회원 가이드를 참고했습니다. 접지점 그림은 AIMHO’S REBELLION 8490s의 <a href="https://commons.wikimedia.org/wiki/File:2020-21_Hyundai_Venue_High_spec_1.6_Gamma_engine_view_in_Brunei.jpg" target="_blank" rel="noopener noreferrer">현대 베뉴 엔진룸 사진</a>을 참고해 AI로 재구성한 예시입니다. 원본 사진과 접지점 그림은 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>으로 제공합니다.</details>`},
+   <a class="btn t" href="${h('start')}" data-reset="start" style="width:100%">단계별로 따라 하기</a>`},
   lamp:{title:'표시등 4가지',html:()=>LAMPS},
   parts:{title:'부품 이름',tab:'parts',html:s=>{const k=PARTS[s.part]?s.part:'front',P=PARTS[k];
    return `<div class="seg" role="tablist">${Object.keys(PARTS).map(x=>`<button role="tab" data-set="part=${x}" class="${x===k?'on':''}">${PARTS[x].n}</button>`).join('')}</div>
@@ -1714,6 +1710,16 @@ render=function(){
  if(o&&o.id){LOCK=o.id;R=lockRoute(location.hash);setHashOnly(onlyKey(LOCK,R.scr));render();}
 })();
 
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ImageObject",
+  "name": "JS-12A 접지점 예시",
+  "creditText": "AIMHO’S REBELLION 8490s의 현대 베뉴 엔진룸 사진을 참고해 AI로 재구성한 그림",
+  "isBasedOn": "https://commons.wikimedia.org/wiki/File:2020-21_Hyundai_Venue_High_spec_1.6_Gamma_engine_view_in_Brunei.jpg",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/"
 }
 </script>
 </body>
