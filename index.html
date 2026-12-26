@@ -323,6 +323,97 @@ video{width:min(100%, calc(72vh * 9 / 16));margin-left:auto;margin-right:auto}
 @media(prefers-reduced-motion:no-preference){.air .air-screen .car,.air .air-screen .unit,.air .air-screen .number circle{fill:#41fc48}.air .air-screen .number{stroke:#38fb44}}
 
 
+/* 스프레이 체인 · 사진 안내 */
+.sp-photo{margin:0 0 14px;aspect-ratio:3/2;background:#212324}
+.sp-photo>img:first-child{height:100%;width:100%;object-fit:cover}
+.sp-photo figcaption,.sp-ai{position:absolute;left:10px;bottom:10px;background:#101317b8;padding:3px 8px;border-radius:6px;line-height:1.4;font-size:11px;letter-spacing:.01em;color:#f4f2ed}
+.sp-photo.sp-wide{aspect-ratio:1.94}
+.sp-photo.sp-cover{aspect-ratio:1.7;margin:0;border-radius:19px 19px 0 0;border-bottom:0}
+.sp-cover+.hero{padding:16px 19px 19px;border:1px solid var(--line);border-top:0;border-radius:0 0 19px 19px;background:linear-gradient(135deg,#262119,#171614)}
+.sp-cover+.hero h3{font-size:22px;margin:4px 0}
+.sp-cover+.hero p{margin-bottom:14px}
+#main:has(.sp-cover){padding-top:calc(10px + env(safe-area-inset-top,0px))}
+#bar.sub:not(:has(.ib)):has(+ #main .sp-cover){display:none}
+#main:has(.sp-cover) .hello{padding:12px 2px 17px}
+#main:has(.sp-cover) .hello h2{font-size:29px;letter-spacing:-.035em;margin-bottom:5px}
+#main:has(.sp-cover) .hello::before{content:"VILLA MOZAIQ";display:block;color:var(--teal);font:600 10px/1.4 Arial,sans-serif;letter-spacing:.28em;margin-bottom:9px}
+#main:has(.sp-cover) .tile{padding:0;overflow:hidden;gap:0;border-radius:15px}
+#main:has(.sp-cover) .tile>div{padding:10px 12px 13px}
+#main:has(.sp-cover) .tile .ic{border-radius:0;width:100%;height:auto;aspect-ratio:1.98;background:var(--scene) center 48% / cover}
+#main:has(.sp-cover) .tile .ic svg{display:none}
+#main:has(.sp-cover) .tile[href$="wheel"]{--scene:url("assets/spray-chain/photos/side.webp")}
+#main:has(.sp-cover) .tile[href$="drive"]{--scene:url("assets/spray-chain/photos/drive.webp")}
+#main:has(.sp-cover) .tile[href$="limit"]{--scene:url("assets/spray-chain/photos/ice.webp")}
+#main:has(.sp-cover) .tile[href$="body"]{--scene:url("assets/spray-chain/photos/wash.webp")}
+#main:has(.sp-photo) .prog{margin:6px 0 12px}
+.step:has(.sp-photo) h2{font-size:clamp(20px,5.9vw,25px);letter-spacing:-.035em;margin-bottom:8px}
+.step:has(.sp-photo) .b{font-size:16px;line-height:1.55;margin-bottom:13px;letter-spacing:-.01em}
+.step:has(.sp-photo) .card{padding:14px 16px}
+.sp-shake{isolation:isolate;aspect-ratio:1.55}
+.sp-shake .sp-hand{position:absolute;max-width:none;width:auto;height:65%;top:17.5%;left:30%;transform-origin:81% 72%;transform:rotate(-3deg);animation:sp-shake 2.3s ease-in-out infinite}
+@keyframes sp-shake{
+ 0%,7%,86%,100%{transform:rotate(-3deg)}
+ 14%,34%,54%,74%{transform:translateY(-3%) rotate(8deg)}
+ 24%,44%,64%{transform:translateY(2%) rotate(-10deg)}
+}
+.sp-motion{position:absolute;bottom:8px;right:8px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff59;background:#101317c9;cursor:pointer}
+.sp-motion:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sp-motion::after{content:"";box-sizing:border-box;width:13px;height:16px;border:solid white;border-width:0 4px}
+.sp-shake[data-paused] .sp-hand{animation-play-state:paused}
+.sp-shake[data-paused] .sp-motion::after{width:0;height:0;margin-left:3px;border:8px solid transparent;border-right-width:0;border-left:13px solid white}
+.sp-compare{margin:4px 0 16px}
+.sp-legend{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--mute);font-size:13px;margin:0 0 9px}
+.sp-legend b{font-size:14px;color:var(--ink);font-weight:600;display:flex;align-items:center;gap:7px}
+.sp-legend b::before{content:"";height:14px;width:8px;background:#ffb42f;border:1px solid #fff1ca;border-radius:5px}
+.sp-cars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.sp-cars figure{margin:0;display:flex;flex-direction:column;align-items:center;background:var(--s1);border-radius:12px;border:1px solid var(--line);overflow:hidden}
+.sp-car{position:relative;width:100%;aspect-ratio:300/452}
+.sp-car img{width:100%;height:100%}
+.sp-car i{position:absolute;width:10%;height:17%;border-radius:40%;background:#ffb42f;border:1px solid #fff4ce;box-shadow:0 0 0 2px #2e210d,0 1px 4px #0008;transform:translate(-50%,-50%)}
+.sp-car i:nth-of-type(odd){left:25%}
+.sp-car i:nth-of-type(even){left:79%}
+.sp-car .front{top:22%}
+.sp-car .rear{top:78%}
+.sp-cars figcaption{padding:9px 0 11px;line-height:1.45;font-size:clamp(13px,3.6vw,15px)}
+.sp-cars b{font-size:16px;display:block;color:#e4c082;margin-bottom:2px}
+.sp-lead{margin:8px 0 16px;font-size:16px}
+.sp-note{font-size:12px;color:var(--mute);margin:10px 0 0}
+.sp-apply{aspect-ratio:2.12;margin-bottom:10px}
+.sp-apply img{object-position:50% 40%}
+.sp-inline .sp-car{width:min(100%,clamp(64px,10.7svh,100px))}
+.sp-inline .sp-car::before,.sp-inline .sp-car::after{content:"";position:absolute;inset:0 99% 0 auto;width:100%;background:url("assets/spray-chain/photos/axles.webp") left center / 650% 100% no-repeat;transform:scaleX(-1)}
+.sp-inline .sp-car::after{inset:0 auto 0 99%;background-position:right center}
+.sp-inline figcaption{padding:5px 0 7px}
+.sp-inline b{font-size:15px;margin:0}
+.sp-inline{margin-bottom:10px}
+.sp-inline+.warn{padding:10px 12px;line-height:1.5;font-size:14px}
+@media(max-height:735px){
+ .step:has(.sp-photo) .b{font-size:15px;line-height:1.5;margin-bottom:10px}
+ .step:has(.sp-photo) .warn{padding:10px 12px;font-size:14px}
+ .step:has(.sp-photo) .card{padding:12px 14px}
+ .step:has(.sp-photo) .card li{line-height:1.5;padding-block:6px}
+ .step:has(.sp-photo) .card li:first-child{padding-top:0}
+ .step:has(.sp-photo) .card li:last-child{padding-bottom:0}
+ .step .sp-wide{aspect-ratio:2.03}
+ .sp-apply{aspect-ratio:2.55;max-height:18svh;width:100%}
+ #main:has(.sp-apply) .prog{margin-bottom:9px}
+ .step:has(.sp-apply) .stepno{float:right;line-height:25px;font-size:12px}
+ .step:has(.sp-apply) h2{font-size:clamp(18px,5.45vw,22px)}
+ .sp-lead{font-size:15px;margin-bottom:12px}
+ .sp-compare+.card{padding:13px 14px}
+ .sp-compare+.card li{line-height:1.5}
+ .sp-compare{margin-bottom:10px}
+ .step:has(.warn.stop) .sp-wide{max-height:19svh;width:100%}
+ .sp-legend{margin-bottom:6px}
+ .sp-inline .sp-car{width:min(100%,9.9svh)}
+}
+@media(max-width:355px){
+ .step:has(.sp-photo) .warn{padding:8px 10px;line-height:1.4}
+ .sp-cars{gap:5px}
+ .sp-cars figcaption{font-size:12px}
+ .sp-inline b{font-size:14px}
+ .sp-legend,.sp-legend b{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -1418,29 +1509,51 @@ MACHINES.forEach((f, i) => {
 /* 스프레이 체인 — 타이어에 뿌리는 눈길 비상용 미끄럼 방지제
    사진은 생성한 사용 예시입니다. 제품의 실제 표시사항을 우선합니다. */
 addMachine(U=>{
- const {ic,warn,card,faq}=U;
+ const {warn,card,faq}=U;
  const ID='spray';
- const IMG='assets/spray-chain/';
- const photo=(name,alt,ar='4/3')=>`<div class="ph" style="aspect-ratio:${ar};background:#191a1b"><img src="${IMG}${name}.jpg" alt="${alt}" style="width:100%;height:100%;object-fit:cover;display:block" decoding="async"></div><p style="font-size:11px;color:var(--mute);margin:6px 0 12px">AI 생성 사진 · 사용 방법 예시</p>`;
- const A={
-  home:photo('spray','예시 사진: 타이어의 접지면을 향해 도포하는 모습','16/9'),
-  park:photo('park','예시 사진: 눈길에 진입하기 전 평평한 장소에 세워 놓은 차량'),
-  shake:photo('shake','예시 사진: 사용 전 캔을 흔드는 모습'),
-  spray:photo('spray','예시 사진: 타이어 옆면이나 휠이 아닌 접지면에 도포하는 모습'),
-  wait:photo('wait','예시 사진: 차량을 세워 둔 상태에서 기다리는 모습'),
-  drive:photo('drive','예시 사진: 눈길 이동 전 차량의 상태를 확인하는 모습'),
-  finish:photo('finish','예시 사진: 사용을 마친 스프레이 캔'),
- };
+ const IMG='assets/spray-chain/photos/';
+ const pic=(file,alt,cls='sp-wide')=>`<figure class="ph sp-photo ${cls}"><img src="${IMG}${file}.webp" alt="${alt}" decoding="async"><figcaption>AI 생성 예시</figcaption></figure>`;
  const LABEL='제품 용기에 표시된 대기 시간과 주행 속도를 반드시 확인해 주세요.';
- const T='#c9a96e';
- // 구동 방식은 사진이 아닌 명확한 평면 배치 도식으로 안내
- const car=(on,label)=>{const w=(x,y,k)=>`<rect x="${x}" y="${y}" width="34" height="68" rx="9" fill="${on.includes(k)?T:'#3a3e44'}"/>`;
-  return `<div class="ph" style="background:#171819"><svg viewBox="0 0 600 340" role="img" aria-label="${label}" style="display:block;width:100%;height:auto">${w(212,60,'f')}${w(358,60,'f')}${w(212,216,'r')}${w(358,216,'r')}<rect x="236" y="30" width="128" height="280" rx="44" fill="#24282c" stroke="#777" stroke-width="3"/><path d="M254 116Q300 92 346 116L336 146H264zM264 244H336L344 266Q300 280 256 266z" fill="#535a60"/><text x="300" y="77" fill="#fff" text-anchor="middle" font-size="24">앞</text><text x="120" y="103" fill="${T}" text-anchor="middle" font-size="25" font-weight="600">${on.includes('f')?'도포':''}</text><text x="120" y="257" fill="${T}" text-anchor="middle" font-size="25" font-weight="600">${on.includes('r')?'도포':''}</text></svg></div>`;};
- const DR={fwd:['전륜','f','앞바퀴 2개','전륜구동 차량은 앞바퀴 접지면에 도포해 주세요.'],rwd:['후륜','r','뒷바퀴 2개','후륜구동 차량은 뒷바퀴 접지면에 도포해 주세요.'],awd:['사륜','fr','바퀴 4개 모두','사륜구동 차량은 네 바퀴 접지면에 고르게 도포해 주세요.']};
+ const shake=()=>{
+  const paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return `<figure class="ph sp-photo sp-shake" ${paused?'data-paused':''}>
+    <img src="${IMG}background.webp" alt="">
+    <img class="sp-hand" src="${IMG}hand.webp" alt="장갑을 낀 손으로 뚜껑이 닫힌 캔을 잡고 위아래로 흔드는 동작">
+    <figcaption>AI 동작 예시</figcaption>
+    <button type="button" class="sp-motion" aria-label="${paused?'흔들기 재생':'흔들기 일시정지'}"></button>
+   </figure>`;
+ };
+ document.addEventListener('click',event=>{
+  const button=event.target.closest('.sp-motion');
+  if(!button)return;
+  const paused=button.closest('.sp-shake').toggleAttribute('data-paused');
+  button.setAttribute('aria-label',paused?'흔들기 재생':'흔들기 일시정지');
+ });
+ // 위에서 본 차량 사진의 앞쪽은 위. 두 화면에서 같은 차축 좌표와 설명을 사용합니다.
+ const axles=[['전륜','앞바퀴 2개',['front']],['후륜','뒷바퀴 2개',['rear']],['사륜','네 바퀴 모두',['front','rear']]];
+ const wheels=(inline=false)=>`<section class="sp-compare ${inline?'sp-inline':''}" aria-label="구동 방식별 도포 위치">
+  <div class="sp-legend"><b>도포할 바퀴</b><span>↑ 차량 앞쪽</span></div>
+  <div class="sp-cars">${axles.map(([name,desc,rows])=>`<figure>
+    <div class="sp-car" aria-hidden="true"><img src="${IMG}axles.webp" alt="">${rows.map(row=>`<i class="${row}"></i><i class="${row}"></i>`).join('')}</div>
+    <figcaption><b>${name}</b>${desc}</figcaption>
+   </figure>`).join('')}</div>
+  ${inline?'':'<p class="sp-note">AI 예시 사진에 바퀴 위치를 표시했습니다.</p>'}</section>`;
+ const A={
+  home:pic('apply','타이어의 홈이 파인 접지면을 향해 분사하는 모습','sp-cover'),
+  park:pic('park','눈이 치워진 평평한 야외 주차장에 세워 둔 차량'),
+  spray:pic('apply','검은 타이어의 홈이 파인 접지면에 고르게 분사하는 모습','sp-apply'),
+  wait:pic('wait','차량을 세워 둔 채 시계를 보며 기다리는 모습','sp-wait'),
+  drive:pic('drive','평탄한 눈길을 천천히 지나는 차량'),
+  finish:pic('cap','사용을 마친 캔의 뚜껑을 닫는 모습','sp-finish'),
+  limit:pic('ice','얼음이 두껍게 언 위험한 오르막길'),
+  body:pic('wash','비누와 흐르는 물로 손을 씻는 모습'),
+  trouble:pic('nozzle','스프레이 캔의 분사구를 확인하는 모습'),
+  safe:pic('fire','스프레이 체인을 사용하면 안 되는 불이 붙은 야외 화로 주변')
+ };
  const START=[
-  {t:'안전한 곳에 세워 주세요',b:'눈길에 들어가기 전에 평평하고 안전한 야외에 차량을 세워 주세요.',html:A.park+`<div class="card">${['차량의 주차 안내에 따라 주차 브레이크를 채우고 시동을 꺼 주세요.','주변에 담배, 불꽃 또는 점화원이 없는지 확인해 주세요.','차 안이나 밀폐된 공간에서는 사용하지 마세요.'].map(x=>`<label class="chk"><input type="checkbox"><span>${x}</span></label>`).join('')}</div>`},
-  {t:'눈을 털고 캔을 흔들어 주세요',b:'타이어 접지면에 붙은 눈, 흙, 물기를 제거한 뒤 제품 용기에 표시된 방법에 따라 캔을 흔들어 주세요.',html:A.shake+warn('눈이나 오염물이 붙어 있으면 고르게 도포하기 어렵습니다.')},
-  {t:'타이어 접지면에 도포해 주세요',b:'타이어 옆면이 아닌, 홈이 파인 바닥 접지면에만 고르게 도포해 주세요. 도포 거리와 양은 제품 용기의 안내를 따라 주세요.',html:A.spray+warn('브레이크 디스크에 도포되지 않게 주의하세요. 바람이 얼굴 쪽으로 불지 않는 위치에서 사용해 주세요.')+`<a class="btn" href="#${ID}-wheel" style="width:100%">어느 바퀴인지 확인하기</a>`},
+  {t:'안전한 곳에 세워 주세요',b:'눈길에 들어가기 전에 평평하고 안전한 야외에 차를 세워 주세요.',html:A.park+card('',['차량 설명서에 따라 주차 브레이크를 채우고 시동을 꺼 주세요.','주변에 담뱃불이나 불꽃 등 점화원이 없는지 확인해 주세요.','차 안이나 밀폐된 공간에서는 사용하지 마세요.'])},
+  {t:'눈을 털고 캔을 흔들어 주세요',b:'타이어에 붙은 눈과 흙, 물기를 제거해 주세요. 그다음 용기에 적힌 방법에 따라 캔을 위아래로 흔들어 주세요.',get html(){return shake()+warn('눈이나 오염물이 남아 있으면 고르게 뿌리기 어렵습니다.');}},
+  {t:'타이어 접지면에 뿌려 주세요',b:'홈이 파인 면에만 고르게 뿌려 주세요. 거리와 양은 제품 표시를 따라 주세요.',html:A.spray+wheels(true)+warn('브레이크 디스크에 뿌리지 마세요. 바람이 얼굴로 불어오지 않게 주의하세요.')},
   {t:'표시된 시간만큼 기다려 주세요',b:'바로 출발하지 마시고 제품 용기에 표시된 시간 동안 충분히 기다려 주세요.',html:A.wait+warn(LABEL)},
   {t:'안전하게 천천히 출발해 주세요',b:'제품 용기에 표시된 제한 속도를 넘지 말고 차량과 도로 상태를 살펴 서서히 출발해 주세요.',html:A.drive+card('',['급출발, 급제동, 급회전을 하지 마세요.','앞차와의 거리를 충분히 유지해 주세요.'])+warn('도포한 뒤에도 미끄러질 수 있습니다. 가파른 언덕이나 빙판길에는 진입하지 마세요.',1)},
   {t:'사용 후 정리해 주세요',b:'노즐 정리와 보관은 제품 용기의 안내를 따라 주세요.',html:A.finish+card('',['뚜껑을 닫고 화기와 열원에서 떨어진 서늘한 곳에 보관해 주세요.','어린이 손이 닿지 않도록 보관해 주세요.'])}
@@ -1449,25 +1562,24 @@ addMachine(U=>{
   id:ID, model:'', name:'스프레이 체인', brand:'', art:A.home, cat:'겨울 운전', tagline:'눈길 미끄럼 방지 · 타이어에 도포',
   sub:'타이어에 뿌리는 눈길 비상용 미끄럼 방지제',
   hero:{tag:'눈길 비상용',tone:'warm',title:'타이어에 도포하는 방법',sub:'6단계 이용 안내 · 제품 표시사항 우선',to:'start',video:'video'},
-  tiles:[['wheel','grid','어느 바퀴에 도포하나요?','전륜 · 후륜 · 사륜'],['drive','alert','도포 후 운전','제한 속도 확인'],['limit','info','운행하면 안 되는 길','언덕 · 빙판'],['body','shield','몸에 묻었을 때','눈 · 피부']],
+  tiles:[['wheel','grid','타이어 위치 확인','전륜 · 후륜 · 사륜'],['drive','alert','도포 후 운전','제한 속도 확인'],['limit','info','피해야 할 길','언덕 · 빙판'],['body','shield','몸에 묻었을 때','눈 · 피부']],
   help:[['trouble','help','문제 해결'],['safe','shield','주의사항']],
   tabs:[['start','play','도포 방법'],['wheel','grid','바퀴'],['trouble','help','문제 해결']],
   fine:'사진과 영상은 AI로 만든 사용 예시입니다. 실제 제품 및 현장 사진이 아니며, 제품 용기에 표시된 사용방법과 주의사항을 우선해 주세요.',
   screens:{
    start:{title:'타이어에 도포하는 방법',wiz:START,tab:'start'},
    video:{title:'영상으로 따라 하기',html:()=>`<div class="card"><p>사진을 바탕으로 만든 AI 사용 예시 영상입니다. 실제 제품과 현장 촬영 영상이 아니며, 제품 용기에 표시된 안내를 우선해 주세요.</p><video controls playsinline preload="none" poster="assets/spray-chain/park.jpg" style="display:block;width:100%;height:auto;border-radius:12px"><source src="assets/spray-chain/guide.mp4" type="video/mp4">영상 재생을 지원하지 않습니다.</video></div>`},
-   wheel:{title:'어느 바퀴에 도포하나요?',tab:'wheel',html:s=>{const k=DR[s.d]?s.d:'fwd',d=DR[k];
-    return `<div class="seg" role="tablist">${Object.keys(DR).map(x=>`<button role="tab" data-set="d=${x}" class="${x===k?'on':''}">${DR[x][0]}</button>`).join('')}</div>`+car(d[1],d[2]+' 접지면 도포 위치')+`<div class="card"><h3>${d[2]}</h3><p>${d[3]}</p></div>`+card('구동 방식을 모르실 때',['차량 사용설명서와 제품 용기의 안내를 확인해 주세요.','확인이 어려우시면 직원에게 문의해 주세요.']);}},
+   wheel:{title:'어느 바퀴에 도포하나요?',tab:'wheel',html:()=>`<p class="sp-lead">차량의 구동 방식에 맞춰 표시된 바퀴의 접지면에 고르게 뿌려 주세요.</p>`+wheels()+card('구동 방식을 모르실 때',['차량 사용설명서와 제품 용기의 안내를 확인해 주세요.','확인이 어려우시면 직원에게 문의해 주세요.'])},
    drive:{title:'도포 후 운전',html:()=>A.drive+warn(LABEL)+card('운전할 때',['서서히 출발하고, 브레이크는 미리 천천히 밟아 주세요.','눈이 없는 도로를 달리면 제품 효과가 떨어질 수 있습니다.','미끄러지면 안전한 곳에 정차하고 제품 안내를 다시 확인해 주세요.'])+warn('비상용 보조 제품입니다. 고속도로 또는 장거리 주행에 사용하지 마세요.')},
-   limit:{title:'운행하면 안 되는 길',html:()=>warn('비상용 보조 제품으로 일반 스노우 체인을 대신할 수 없습니다.',1)+card('다음과 같은 길에서는 진입하지 마세요.',['가파른 언덕과 내리막','얼어붙은 빙판길','눈이 깊게 쌓인 길'])+card('운행이 필요하신 경우',['적절한 겨울용 타이어나 차량에 맞는 체인을 준비해 주세요.','도로 상황이 안전하지 않다면 운행을 중단하고 직원에게 문의해 주세요.'])},
-   body:{title:'몸에 묻었을 때',html:()=>card('눈에 들어갔을 때',['눈을 비비지 마시고 흐르는 물로 충분히 씻어 주세요.','통증 또는 시야 이상이 있거나 증상이 지속되면 진료를 받으세요.'])+card('피부에 묻었을 때',['비누와 물로 씻어 주세요.','증상이 지속되면 진료를 받으세요.'])+card('가스를 들이마셔 어지러울 때',['즉시 신선한 공기가 있는 곳으로 이동해 주세요.','호흡곤란이나 심한 증상이 있으면 119에 연락해 주세요.'])},
-   trouble:{title:'문제 해결',tab:'trouble',html:()=>faq([
+   limit:{title:'운행하면 안 되는 길',html:()=>A.limit+warn('비상용 보조 제품으로 일반 스노우 체인을 대신할 수 없습니다.',1)+card('다음과 같은 길에서는 진입하지 마세요.',['가파른 언덕과 내리막','얼어붙은 빙판길','눈이 깊게 쌓인 길'])+card('운행이 필요하신 경우',['적절한 겨울용 타이어나 차량에 맞는 체인을 준비해 주세요.','도로 상황이 안전하지 않다면 운행을 중단하고 직원에게 문의해 주세요.'])},
+   body:{title:'몸에 묻었을 때',html:()=>A.body+card('눈에 들어갔을 때',['눈을 비비지 마시고 흐르는 물로 충분히 씻어 주세요.','통증 또는 시야 이상이 있거나 증상이 지속되면 진료를 받으세요.'])+card('피부에 묻었을 때',['비누와 물로 씻어 주세요.','증상이 지속되면 진료를 받으세요.'])+card('가스를 들이마셔 어지러울 때',['즉시 신선한 공기가 있는 곳으로 이동해 주세요.','호흡곤란이나 심한 증상이 있으면 119에 연락해 주세요.'])},
+   trouble:{title:'문제 해결',tab:'trouble',html:()=>A.trouble+faq([
     ['안 나오거나 약하게 나와요','제품의 노즐 정리 방법을 확인해 주세요. 캔을 뚫거나 불로 데우지 마세요.'],
     ['도포했는데도 미끄러져요','안전한 곳에 정차해 주세요. 계속 미끄러지면 운행하지 마시고 직원에게 문의해 주세요.'],
     ['액체가 흘러내려요','제품 용기에 표시된 도포 거리와 양을 확인해 주세요.'],
     ['휠이나 차체에 묻었어요','제품 용기에 표시된 제거 방법을 확인해 주세요. 브레이크 디스크에 묻은 경우 운행 전에 전문가의 점검을 받으세요.'],
     ['효과가 얼마나 지속되나요?','눈 상태와 속도에 따라 다릅니다. 제품 용기에 표시된 이용 조건을 확인해 주세요.']])},
-   safe:{title:'주의사항',html:()=>warn('해당 제품은 가스가 들어 있는 제품입니다. 불이 있는 환경에서 사용 시 화재 위험이 있습니다.',1)+card('',['타이어 바닥 접지면에만 도포해 주세요.','브레이크 디스크에 도포되지 않게 주의하세요.','어린이 손이 닿지 않게 주의하세요.','차 안에서 사용하지 마세요.','난로·파이어핏 등 화재 위험이 있는 곳에서 사용하지 마세요.','불꽃을 향해 분사하지 마세요.','사람 및 동식물에게 사용하지 마세요.','통풍이 잘되는 야외에서 사용해 주세요.','제품 용기에 표시된 사용방법과 주의사항을 확인해 주세요.'])},
+   safe:{title:'주의사항',html:()=>A.safe+warn('해당 제품은 가스가 들어 있는 제품입니다. 불이 있는 환경에서 사용 시 화재 위험이 있습니다.',1)+card('',['타이어 바닥 접지면에만 도포해 주세요.','브레이크 디스크에 도포되지 않게 주의하세요.','어린이 손이 닿지 않게 주의하세요.','차 안에서 사용하지 마세요.','난로·파이어핏 등 화재 위험이 있는 곳에서 사용하지 마세요.','불꽃을 향해 분사하지 마세요.','사람 및 동식물에게 사용하지 마세요.','통풍이 잘되는 야외에서 사용해 주세요.','제품 용기에 표시된 사용방법과 주의사항을 확인해 주세요.'])},
   }
  };
 });
