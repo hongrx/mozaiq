@@ -1455,8 +1455,6 @@ const A={
  body:F('흐르는 물로 씻는 그림',can(150,166,0,.95)+`<path d="M330 70h100q40 0 40 40v16h-36v-10q0-12-12-12h-92z" fill="url(#cm)"/><rect x="368" y="42" width="40" height="28" rx="6" fill="#a6abb0"/><path d="M440 132v110M452 132v118M464 132v110" stroke="#7cc4ea" stroke-width="6" stroke-linecap="round"/><path d="M380 268q70 36 144 0" fill="none" stroke="#7cc4ea" stroke-width="7" stroke-linecap="round"/>`,315),
  trouble:F('노즐을 확인하는 그림',can(230,176,0,1)+`<circle cx="232" cy="46" r="36" fill="none" stroke="${T}" stroke-width="6"/>`+arrow('M262 68L330 104')+tx(430,118,'노즐 막힘',26,T,600)+tx(430,152,'굳은 약 닦아 내기',21),320),
  safe:F('불 가까이에서 쓰지 않는 그림',can(170,170,0,.95)+flame(420,166,1.35)+no(420,160,112),320),
- store:F('40도 넘는 곳에 두지 않는 그림',can(190,170,0,.95,1)+`<circle cx="410" cy="120" r="44" fill="#f0b23c"/>`+[...Array(8)].map((_,i)=>`<path d="M410 58v-22" stroke="#f0b23c" stroke-width="8" stroke-linecap="round" transform="rotate(${i*45} 410 120)"/>`).join('')+no(410,120,96)+tx(410,268,'40℃ 넘는 곳 금지',24,T,600),320),
- spec:F('스프레이 체인',snow+ground()+can(240,172,0,1)+can(370,172,0,1,1),325)
 };
 /* 위에서 본 차: on = 뿌릴 바퀴 */
 const car=(on,label)=>{const w=(x,y,k)=>`<rect x="${x}" y="${y}" width="30" height="66" rx="8" fill="${on.includes(k)?T:'#3a3e44'}"/>`;
@@ -1478,7 +1476,6 @@ return {
  hero:{tag:'눈길 비상용',tone:'warm',title:'타이어에 뿌리기',sub:'6단계 안내 · 대기 '+VAL.wait,to:'start'},
  tiles:[['wheel','grid','어느 바퀴에','전륜 · 후륜 · 사륜'],['drive','alert','뿌린 뒤 운전',VAL.speed+' 이하'],['limit','info','쓰면 안 되는 길','언덕 · 빙판'],['body','shield','몸에 묻었을 때','눈 · 피부']],
  help:[['trouble','help','안 될 때'],['safe','shield','주의사항']],
- staff:[['store','wrench','보관 · 버리기'],['spec','info','제품 정보']],
  tabs:[['start','play','뿌리기'],['wheel','grid','바퀴'],['trouble','help','문제 해결']],
  fine:'스프레이 체인 상품 안내 기준에 일반 안전 수칙을 더함. 캔에 적힌 안내와 다르면 캔을 따르기.',
  screens:{
@@ -1495,8 +1492,6 @@ return {
    ['휠·차체에 묻음','굳기 전에 바로 닦기'],
    ['얼마나 가나','눈 상태·속도에 따라 크게 다름. 눈 없는 길을 달리면 금방 벗겨짐']])},
   safe:{title:'주의사항',html:()=>A.safe+warn('불에 타는 가스가 든 캔. 불꽃·난로·담배 근처 금지',1)+card('꼭 지킬 것',['바깥에서 사용 <span>(실내에서 썼다면 반드시 환기)</span>','타이어 바닥 닿는 면에만 뿌리기','브레이크 디스크에 뿌리지 않기','어린이 손 닿지 않게'])+card('하지 말 것',['차 안에서 뿌리기','난로·풍로 등 불 근처에서 쓰기','불꽃을 향해 뿌리기','사람·동물 쪽으로 뿌리기'])},
-  store:{title:'보관 · 버리기',html:()=>A.store+`<p class="lead">직원용.</p>`+card('보관',['40℃ 넘는 곳 · 직사광선 금지 <span>(터질 수 있음)</span>','여름에는 차 트렁크에서 꺼내기','쓴 뒤 노즐 비우기 <span>(거꾸로 '+VAL.flip+')</span>','막힌 곳에 보관하지 않기','제조일로부터 3년 안에 쓰기 <span>(제조일은 캔에 표시)</span>'])+card('버리기',['바깥에서 남은 가스 모두 빼기','불에 넣지 않기','캔류로 분리배출'])},
-  spec:{title:'제품 정보',html:()=>A.spec+table('',[['제품','스프레이 체인'],['용량','550ml · 330g'],['용도','자동차 외부용 · 미끄럼 방지'],['주요 물질','수소처리된 경질 나프타, 로진'],['사용 기한','제조일로부터 3년']])}
  }
 };
 });
