@@ -348,14 +348,8 @@ video{width:min(100%, calc(72vh * 9 / 16));margin-left:auto;margin-right:auto}
 .step:has(.sp-photo) h2{font-size:clamp(20px,5.9vw,25px);letter-spacing:-.035em;margin-bottom:8px}
 .step:has(.sp-photo) .b{font-size:16px;line-height:1.55;margin-bottom:13px;letter-spacing:-.01em}
 .step:has(.sp-photo) .card{padding:14px 16px}
-.sp-shake{aspect-ratio:16/9;cursor:pointer}
-.sp-shake video{display:block;width:100%;height:100%;max-height:none;aspect-ratio:16/9;object-fit:contain;margin:0;border-radius:0}
 .sp-guide{width:min(100%,54vh);width:min(100%,54svh);height:auto;max-height:none;aspect-ratio:3/4;object-fit:contain;margin:6px auto 14px}
 .sp-guide-note{max-width:36ch;margin:12px auto;color:var(--mute);font-size:14px;text-align:center}
-.sp-motion{position:absolute;bottom:8px;right:8px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff59;background:#101317c9;cursor:pointer}
-.sp-motion:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.sp-motion::after{content:"";box-sizing:border-box;width:13px;height:16px;border:solid white;border-width:0 4px}
-.sp-shake[data-paused] .sp-motion::after{width:0;height:0;margin-left:3px;border:8px solid transparent;border-right-width:0;border-left:13px solid white}
 .sp-compare{margin:4px 0 16px}
 .sp-legend{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--mute);font-size:13px;margin:0 0 9px}
 .sp-legend b{font-size:14px;color:var(--ink);font-weight:600;display:flex;align-items:center;gap:7px}
@@ -1508,30 +1502,6 @@ addMachine(U=>{
  const IMG='assets/spray-chain/photos/';
  const pic=(file,alt,cls='sp-wide')=>`<figure class="ph sp-photo ${cls}"><img src="${IMG}${file}.webp" alt="${alt}" decoding="async"></figure>`;
  const LABEL='제품 용기에 표시된 대기 시간과 주행 속도를 반드시 확인해 주세요.';
- const shake=()=>{
-  const autoplay=window.matchMedia('(prefers-reduced-motion: reduce)').matches?'':'autoplay';
-  return `<figure class="ph sp-photo sp-shake" data-paused>
-    <video ${autoplay} loop muted playsinline preload="metadata" poster="${IMG}shake-still.webp?v=hand3" src="${IMG}shake-natural.mp4?v=hand3" aria-label="뚜껑이 닫힌 캔을 손으로 잡고 위아래로 흔드는 모습"></video>
-    <button type="button" class="sp-motion" aria-label="흔들기 재생"></button>
-   </figure>`;
- };
- // 휴대폰에서 자동 재생이 차단된 경우에도 재생 버튼을 쓸 수 있게 합니다.
- const syncShake=video=>{
-  const frame=video.closest('.sp-shake');
-  if(!frame)return;
-  frame.toggleAttribute('data-paused',video.paused);
-  frame.querySelector('.sp-motion').setAttribute('aria-label',video.paused?'흔들기 재생':'흔들기 일시정지');
- };
- for(const type of ['play','pause'])document.addEventListener(type,e=>{
-  if(e.target.matches?.('.sp-shake video'))syncShake(e.target);
- },true);
- document.addEventListener('click',e=>{
-  const frame=e.target.closest('.sp-shake');
-  if(!frame)return;
-  const video=frame.querySelector('video');
-  if(video.paused){video.muted=true;video.play().catch(()=>syncShake(video));}
-  else video.pause();
- });
  // 위에서 본 차량 사진의 앞쪽은 위. 두 화면에서 같은 차축 좌표와 설명을 사용합니다.
  const axles=[['전륜','앞바퀴 2개',['front']],['후륜','뒷바퀴 2개',['rear']],['사륜','네 바퀴 모두',['front','rear']]];
  const wheels=(inline=false)=>`<section class="sp-compare ${inline?'sp-inline':''}" aria-label="구동 방식별 도포 위치">
@@ -1544,6 +1514,7 @@ addMachine(U=>{
  const A={
   home:pic('apply','타이어의 홈이 파인 접지면을 향해 분사하는 모습','sp-cover'),
   park:pic('park','눈이 치워진 평평한 야외 주차장에 세워 둔 차량'),
+  prep:pic('prep-tire','눈과 흙을 제거한 타이어 옆에 뚜껑이 닫힌 스프레이 체인과 수건을 놓은 모습','sp-prep'),
   spray:pic('apply','검은 타이어의 홈이 파인 접지면에 고르게 분사하는 모습','sp-apply'),
   wait:pic('wait-hands','주차한 차량 옆에서 손목시계로 시간을 확인하는 모습','sp-wait'),
   drive:pic('drive','평탄한 눈길을 천천히 지나는 차량'),
@@ -1555,7 +1526,7 @@ addMachine(U=>{
  };
  const START=[
   {t:'안전한 곳에 세워 주세요',b:'눈길에 들어가기 전에 평평하고 안전한 야외에 차를 세워 주세요.',html:A.park+card('',['차량 설명서에 따라 주차 브레이크를 채우고 시동을 꺼 주세요.','주변에 담뱃불이나 불꽃 등 점화원이 없는지 확인해 주세요.','차 안이나 밀폐된 공간에서는 사용하지 마세요.'])},
-  {t:'눈을 털고 캔을 흔들어 주세요',b:'타이어에 붙은 눈과 흙, 물기를 제거해 주세요. 그다음 용기에 적힌 방법에 따라 캔을 위아래로 흔들어 주세요.',get html(){return shake()+warn('눈이나 오염물이 남아 있으면 고르게 뿌리기 어렵습니다.');}},
+  {t:'타이어와 캔을 준비해 주세요',b:'타이어에 붙은 눈과 흙을 털고 물기를 닦아 주세요. 사용 전에는 제품 표시사항에 따라 캔을 충분히 흔들어 주세요.',html:A.prep+warn('눈이나 물기가 남아 있으면 고르게 뿌리기 어렵습니다.')},
   {t:'타이어 접지면에 뿌려 주세요',b:'홈이 파인 면에만 고르게 뿌려 주세요. 거리와 양은 제품 표시를 따라 주세요.',html:A.spray+wheels(true)+warn('브레이크 디스크에 뿌리지 마세요. 바람이 얼굴로 불어오지 않게 주의하세요.')},
   {t:'표시된 시간만큼 기다려 주세요',b:'바로 출발하지 마시고 제품 용기에 표시된 시간 동안 충분히 기다려 주세요.',html:A.wait+warn(LABEL)},
   {t:'안전하게 천천히 출발해 주세요',b:'제품 용기에 표시된 제한 속도를 넘지 말고 차량과 도로 상태를 살펴 서서히 출발해 주세요.',html:A.drive+card('',['급출발, 급제동, 급회전을 하지 마세요.','앞차와의 거리를 충분히 유지해 주세요.'])+warn('도포한 뒤에도 미끄러질 수 있습니다. 가파른 언덕이나 빙판길에는 진입하지 마세요.',1)},
@@ -1571,7 +1542,7 @@ addMachine(U=>{
   fine:'제품 용기에 표시된 사용 방법과 주의사항을 먼저 확인해 주세요.',
   screens:{
    start:{title:'타이어에 도포하는 방법',wiz:START,tab:'start'},
-   video:{title:'영상으로 따라 하기',html:()=>`<video class="sp-guide" controls playsinline preload="metadata" poster="${IMG}guide-cover.webp" src="assets/spray-chain/guide.mp4?v=hand3" aria-label="스프레이 체인 사용 방법 6단계">영상 재생을 지원하지 않습니다.</video><p class="sp-guide-note">제품 용기에 표시된 사용 방법과 주의사항을 먼저 확인해 주세요.</p>`},
+   video:{title:'영상으로 따라 하기',html:()=>`<video class="sp-guide" controls playsinline preload="metadata" poster="${IMG}guide-cover.webp" src="assets/spray-chain/guide.mp4?v=prep4" aria-label="스프레이 체인 사용 방법 6단계">영상 재생을 지원하지 않습니다.</video><p class="sp-guide-note">제품 용기에 표시된 사용 방법과 주의사항을 먼저 확인해 주세요.</p>`},
    wheel:{title:'어느 바퀴에 도포하나요?',tab:'wheel',html:()=>`<p class="sp-lead">차량의 구동 방식에 맞춰 표시된 바퀴의 접지면에 고르게 뿌려 주세요.</p>`+wheels()+card('구동 방식을 모르실 때',['차량 사용설명서와 제품 용기의 안내를 확인해 주세요.','확인이 어려우시면 직원에게 문의해 주세요.'])},
    drive:{title:'도포 후 운전',html:()=>A.drive+warn(LABEL)+card('운전할 때',['서서히 출발하고, 브레이크는 미리 천천히 밟아 주세요.','눈이 없는 도로를 달리면 제품 효과가 떨어질 수 있습니다.','미끄러지면 안전한 곳에 정차하고 제품 안내를 다시 확인해 주세요.'])+warn('비상용 보조 제품입니다. 고속도로 또는 장거리 주행에 사용하지 마세요.')},
    limit:{title:'운행하면 안 되는 길',html:()=>A.limit+warn('비상용 보조 제품으로 일반 스노우 체인을 대신할 수 없습니다.',1)+card('다음과 같은 길에서는 진입하지 마세요.',['가파른 언덕과 내리막','얼어붙은 빙판길','눈이 깊게 쌓인 길'])+card('운행이 필요하신 경우',['적절한 겨울용 타이어나 차량에 맞는 체인을 준비해 주세요.','도로 상황이 안전하지 않다면 운행을 중단하고 직원에게 문의해 주세요.'])},
