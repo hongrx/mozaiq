@@ -1545,7 +1545,7 @@ addMachine(U=>{
   get prep(){
    const auto=matchMedia('(prefers-reduced-motion: reduce)').matches?'':'autoplay';
    return `<figure class="ph sp-photo sp-prep sp-shake" data-state="paused">
-    <video ${auto} muted playsinline preload="metadata" poster="${IMG}shake-still.webp?v=rapid8" src="${IMG}shake-natural.mp4?v=rapid8" aria-label="차량 앞바퀴 옆에서 장갑을 낀 손으로 뚜껑을 닫은 스프레이 체인 캔을 손목으로 빠르게 다섯 번 흔드는 모습"></video>
+    <video ${auto} muted playsinline preload="metadata" poster="${IMG}shake-still.webp?v=coordinated9" src="${IMG}shake-natural.mp4?v=coordinated9" aria-label="차량 앞바퀴 옆에서 장갑을 낀 손으로 뚜껑을 닫은 스프레이 체인 캔을 위아래로 빠르게 다섯 번 흔드는 모습"></video>
     <button type="button" class="sp-motion" aria-label="흔들기 재생">
      <svg class="sp-replay" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4v6h6"/><path d="M4 10a8 8 0 1 1 .7 6"/></svg>
     </button>
@@ -1578,7 +1578,7 @@ addMachine(U=>{
   fine:'제품 용기에 표시된 사용 방법과 주의사항을 먼저 확인해 주세요.',
   screens:{
    start:{title:'타이어에 도포하는 방법',wiz:START,tab:'start'},
-   video:{title:'영상으로 따라 하기',html:()=>`<video class="sp-guide" controls playsinline preload="metadata" poster="${IMG}guide-cover.webp" src="assets/spray-chain/guide.mp4?v=rapid8" aria-label="스프레이 체인 사용 방법 6단계">영상 재생을 지원하지 않습니다.</video><p class="sp-guide-note">제품 용기에 표시된 사용 방법과 주의사항을 먼저 확인해 주세요.</p>`},
+   video:{title:'영상으로 따라 하기',html:()=>`<video class="sp-guide" controls playsinline preload="metadata" poster="${IMG}guide-cover.webp" src="assets/spray-chain/guide.mp4?v=coordinated9" aria-label="스프레이 체인 사용 방법 6단계">영상 재생을 지원하지 않습니다.</video><p class="sp-guide-note">제품 용기에 표시된 사용 방법과 주의사항을 먼저 확인해 주세요.</p>`},
    wheel:{title:'어느 바퀴에 도포하나요?',tab:'wheel',html:()=>`<p class="sp-lead">차량의 구동 방식에 맞춰 표시된 바퀴의 접지면에 고르게 뿌려 주세요.</p>`+wheels()+card('구동 방식을 모르실 때',['차량 사용설명서와 제품 용기의 안내를 확인해 주세요.','확인이 어려우시면 직원에게 문의해 주세요.'])},
    drive:{title:'도포 후 운전',html:()=>A.drive+warn(LABEL)+card('운전할 때',['서서히 출발하고, 브레이크는 미리 천천히 밟아 주세요.','눈이 없는 도로를 달리면 제품 효과가 떨어질 수 있습니다.','미끄러지면 안전한 곳에 정차하고 제품 안내를 다시 확인해 주세요.'])+warn('비상용 보조 제품입니다. 고속도로 또는 장거리 주행에 사용하지 마세요.')},
    limit:{title:'운행하면 안 되는 길',html:()=>A.limit+warn('비상용 보조 제품으로 일반 스노우 체인을 대신할 수 없습니다.',1)+card('다음과 같은 길에서는 진입하지 마세요.',['가파른 언덕과 내리막','얼어붙은 빙판길','눈이 깊게 쌓인 길'])+card('운행이 필요하신 경우',['적절한 겨울용 타이어나 차량에 맞는 체인을 준비해 주세요.','도로 상황이 안전하지 않다면 운행을 중단하고 직원에게 문의해 주세요.'])},
